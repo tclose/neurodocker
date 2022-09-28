@@ -502,6 +502,12 @@ class DockerRenderer(_Renderer):
         return self
 
     @_log_instruction
+    def cmd(self, args: ty.List[str]) -> DockerRenderer:
+        s = 'CMD ["{}"]'.format('", "'.join(args))
+        self._parts.append(s)
+        return self
+
+    @_log_instruction
     def from_(self, base_image: str, as_: str = None) -> DockerRenderer:
         """Add a Dockerfile `FROM` instruction."""
         if as_ is None:
